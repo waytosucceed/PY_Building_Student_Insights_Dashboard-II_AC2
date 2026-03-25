@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Challenges</title>
+    <link rel="icon" type="image/x-icon" href="Logo_last.png" />
+    <link rel="stylesheet" href="styles1.css">
+    <!-- Optional: Font Awesome for Eye Icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        main {
+            width: 90%;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            padding-top: 60px;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.8);
+        }
+
+        .modal-content {
+            margin: auto;
+            display: block;
+            max-width: 80%;
+        }
+
+        .close {
+            position: absolute;
+            top: 30px;
+            right: 35px;
+            color: #ffffff;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover {
+            color: #ff0000;
+        }
+
+        .eye-icon {
+            cursor: pointer;
+            font-size: 1.2rem;
+            margin-left: 10px;
+            color: #333;
+            display: none;
+            /* Hidden initially */
+        }
+
+        .eye-icon:hover {
+            color: #007BFF;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <img src="./logo/Logo.png" alt="Logo" class="logo" />
+        <img src="./logo/header.png" alt="Header" class="header-image" />
+    </header>
+
+   <div style="display: block;text-align: center;">
+ 
+        <div>
+            <p style="text-align: center; font-size: 1.7rem; font-weight: bold; margin-bottom: 0;">
+         <a href="https://github.com/WayToSucceed-Coding/student-insights-dataset.git" target="_blank" class="button">👉🏽 Data set</a>
+    </p>
+        </div>
+    </div>
+
+    <main>
+        <section id="activity1">
+            <h2>Challenge Activity: Student Insights Dashboard - Advanced Features</h2>
+        
+
+                    <!-- <button class="show-answer-btn" id="show-answer-btn1">Output</button>
+                    <i class="fas fa-eye eye-icon" id="eyeIcon" title="View Image"></i>
+                    <img src="./images/Image_63.gif" class="answer-img" id="answer-img1" alt="Student selection example"
+                        style="width: 50%; display: none;">
+                -->
+        
+
+
+            <p style="font-size: 1.4rem;">
+                
+                <b style="color: blueviolet;">
+                    Step 1: Add Multiple Filter Options (Attendance Filter)
+                </b>
+                <br>Add a sidebar dropdown using <b>st.sidebar.selectbox()</b> with the label <b>"Select Attendance Filter:"</b> and these options:
+                <ul>
+                    <li>"All Attendance Levels"</li>
+<li>"High Attendance (>= 80)"</li>
+<li>"Medium Attendance (60-79)"</li>
+<li>"Low Attendance (< 60)"</li>
+
+                </ul>
+                <p>
+                    Store the selected value in a variable named <b>attendance_filter</b>.
+                </p>
+                 <div style="justify-content: center; display: flex; "> <img width="75%" src="./images/Image_35.png" alt="">
+            </div>
+            </p>
+
+            <p style="font-size: 1.4rem;">
+                <b style="color: blueviolet;">
+                    Step 2: Apply Attendance Filter on Filtered Data
+                </b>
+                <br>After filtering the data using <b>filter_option</b> and creating <b>filtered_df</b>, now apply the attendance filter on the same <b>filtered_df</b>.
+<br>Create an if-elif block to check the value of attendance_filter:
+
+               <ul>
+                <li>If <b>attendance_filter</b> is <b>"High Attendance (>= 80)"</b>, filter <b>filtered_df</b> to keep only rows where Attendance >= 80</li>
+<li>If <b>attendance_filter</b> is <b>"Medium Attendance (60-79)"</b>, filter <b>filtered_df</b> to keep only rows where Attendance is between 60 and 79</li>
+<li>If <b>attendance_filter</b> is <b>"Low Attendance (< 60)"</b>, filter <b>filtered_df</b> to keep only rows where Attendance < 60</li>
+               </ul>
+               <p>
+                Store the updated result back into <b>filtered_df</b> so that both filters work together.
+               </p>
+            <div style="justify-content: center; display: flex; "> <img width="75%" src="./images/Image_36.png" alt="">
+            </div>
+
+            </p>
+
+
+            <p style="font-size: 1.4rem;">
+                <b style="color: blueviolet;">
+                    Step 3: Add a “Top Performers” Section
+                </b>
+                <br>After displaying the filtered student table using <b>st.dataframe(filtered_df)</b>, create a new section to show the Top 5 students with highest Marks from the currently filtered data.
+<br>Do the following:
+
+             <ul>
+                <li>Add a subheading "🏆 Top 5 Students (By Marks)" using <b>st.subheader()</b></li>
+<li>Sort <b>filtered_df</b> by the Marks column in descending order using <b>sort_values()</b></li>
+<li>Select the top 5 rows using <b>head(5)</b> and store the result in a variable named <b>top_students</b></li>
+<li>Display top_students using <b>st.dataframe()</b></li>
+             </ul>
+            <div style="justify-content: center; display: flex; "> <img width="75%" src="./images/Image_37.png" alt="">
+            </div>
+            </p>
+
+            <br><br>
+        </section>
+    </main>
+
+    <button class="goback" onclick="window.location.href='index.html'">Go Back</button>
+    <br>
+
+    <!-- Modal HTML -->
+    <div id="imageModal" class="modal">
+        <span class="close" id="closeModal">&times;</span>
+        <img class="modal-content" id="modalImage">
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Get elements safely
+            const showCodeBtn = document.getElementById('show-answer-btn2');
+            const codeImg = document.getElementById('answer-img2');
+
+            const showOutputBtn = document.getElementById('show-answer-btn1');
+            const outputImg = document.getElementById('answer-img1');
+            const eyeIcon = document.getElementById('eyeIcon');
+
+            const modal = document.getElementById('imageModal');
+            const modalImg = document.getElementById('modalImage');
+            const closeModal = document.getElementById('closeModal');
+
+            // Initialize display state
+            if (codeImg) codeImg.style.display = 'none';
+            if (outputImg) outputImg.style.display = 'none';
+            if (eyeIcon) eyeIcon.style.display = 'none';
+
+            // Show/Hide Code
+            if (showCodeBtn && codeImg) {
+                showCodeBtn.addEventListener('click', function () {
+                    if (codeImg.style.display === 'none' || codeImg.style.display === '') {
+                        codeImg.style.display = 'block';
+                        this.textContent = 'Hide Code';
+                    } else {
+                        codeImg.style.display = 'none';
+                        this.textContent = 'Show Code';
+                    }
+                });
+            }
+
+            // Show/Hide Output
+            if (showOutputBtn && outputImg && eyeIcon) {
+                showOutputBtn.addEventListener('click', function () {
+                    if (outputImg.style.display === 'none' || outputImg.style.display === '') {
+                        outputImg.style.display = 'block';
+                        eyeIcon.style.display = 'inline';
+                        this.textContent = 'Hide Output';
+                    } else {
+                        outputImg.style.display = 'none';
+                        eyeIcon.style.display = 'none';
+                        this.textContent = 'Output';
+                    }
+                });
+            }
+
+            // Eye Icon -> Show Modal
+            if (eyeIcon && modal && modalImg) {
+                eyeIcon.addEventListener('click', function () {
+                    modal.style.display = 'block';
+                    modalImg.src = './images/Image_48.gif'; // Update path if dynamic
+                });
+            }
+
+            // Close Modal Button
+            if (closeModal && modal) {
+                closeModal.addEventListener('click', function () {
+                    modal.style.display = 'none';
+                });
+            }
+
+            // Click outside modal to close
+            if (modal) {
+                window.addEventListener('click', function (e) {
+                    if (e.target === modal) {
+                        modal.style.display = 'none';
+                    }
+                });
+            }
+        });
+    </script>
+
+
+
+</body>
+
+</html>

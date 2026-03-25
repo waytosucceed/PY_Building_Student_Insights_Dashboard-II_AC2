@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python -Activities</title>
+    <link rel="icon" type="image/x-icon" href="Logo_last.png" />
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <style>
+        .output-image {
+            display: none;
+            margin-top: 20px;
+            width: 70%;
+            border: 2px solid #ccc;
+        }
+
+        #toggleBtn {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-bottom: 20px;
+        }
+    </style>
+    <header class="header">
+        <img src="./logo/Logo.png" alt="Logo" class="logo" />
+        <img src="./logo/header.png" alt="Header" class="header-image" />
+    </header>
+
+    <div style="display: block;font-size: 1.8rem;text-align: center;">
+     
+        <div>
+            <p style="text-align: center; font-size: 1.7rem; font-weight: bold; margin-bottom: 0;">
+         <a href="https://github.com/WayToSucceed-Coding/student-insights-dataset.git" target="_blank" class="button">👉🏽 Data set</a>
+    </p>
+        </div>
+    </div>
+
+    
+   
+    <main style="width: 90%;">
+        <section id="activity1">
+            <h2>Activity:</h2>
+          
+
+            <p style="font-size: 1.4rem;">
+                <b style="color: blueviolet;">
+                   Step 1: Open Your Existing Project
+                </b> 
+                <ul>
+                    <li>Open the <b>Student_Insights_Dashboard </b>folder from the previous class.</li>
+<li>Open the <b>app.py</b> file.</li>
+                </ul>
+            </p>
+           
+            <p>
+                <b style="color: blueviolet;">Step 2: Add Sidebar Controls Section</b>
+                <ul>
+                    <li>Inside the <b>if uploaded_file is not None:</b> block (after reading the CSV into df), create a controls section in the sidebar using the <b>Streamlit sidebar object</b> <b>st.sidebar</b>.</li>
+<li>Add a heading <b>"🎛️ Filter Controls"</b> using:
+ <br><b>st.sidebar.title()</b></li>
+                </ul>
+                <div style="justify-content: center; display: flex; "> <img width="50%" src="./images/Image_26.png" alt=""></div>
+            </p>
+            <p>
+                <b style="color: blueviolet;">Step 3: Add a Filter Dropdown in the Sidebar</b>
+                <ul>
+                    <li>Below the sidebar title, add a dropdown using the <b>Streamlit sidebar widget:</b>
+ <br>st.sidebar.selectbox()</li>
+<li><b>Label</b> should be: <b>"Select Filter:"</b></li>
+<li><b>Options</b> should be:
+    <ul>
+        <li>"All Students"</li>
+<li>"Only Pass"</li>
+<li>"Only Fail"</li>
+<li>"Only Need Help"</li>
+
+    </ul>
+</li>
+<li>
+    Store the selected option in a variable named <b>filter_option.</b>
+</li>
+                </ul>
+                <div style="justify-content: center; display: flex; "> <img width="50%" src="./images/Image_27.png" alt=""></div>
+            </p>
+
+
+            <p>
+                <b style="color: blueviolet;">Step 4: Add a Student Search Box in the Sidebar</b>
+                <ul>
+                    <li>Below the dropdown, add a search input using the <b>Streamlit sidebar widget:</b>
+ st.sidebar.text_input()</li>
+<li>Label should be: <b>"Search Student Name:"</b></li>
+<li>Store the input in a variable named <b>search_name</b>.</li>
+                </ul>
+
+                <div style="justify-content: center; display: flex; "> <img width="50%" src="./images/Image_28.png" alt=""></div>
+            </p>
+            
+            <p>
+                <b style="color: blueviolet;">Step 5: Filter the DataFrame Based on the Selected Filter</b>
+                <br>After creating the sidebar widgets, create an if-elif block to filter the data.
+<ul>
+    <li>If filter_option == "All Students": Set filtered_df = df</li>
+<li>If filter_option == "Only Pass": Set filtered_df to only rows where Decision is "Pass"</li>
+<li>If filter_option == "Only Fail": Set filtered_df to only rows where Decision is "Fail"</li>
+<li>If filter_option == "Only Need Help": Set filtered_df to only rows where Decision is "Needs_Help"</li>
+
+</ul>
+<div style="justify-content: center; display: flex; "> <img width="50%" src="./images/Image_29.png" alt=""></div>
+            </p>
+            <p>
+                <b style="color: blueviolet;">Step 6: Display Search Results When User Types a Name</b>
+            </p>
+            <p>
+               <ul>
+                 <li>Before displaying the main table, check if the user entered text using: <b>if search_name:</b></li>
+<li>Inside this block:
+    <ul>
+        <li>Add a subheading <b>"🔍 Search Results"</b> using st.subheader()</li>
+<li>Filter the DataFrame using the Student_Name column and Pandas:
+ .str.contains(search_name, case=False, na=False)</li>
+<li>Store matching rows in <b>search_results</b></li>
+
+    </ul>
+</li>
+
+
+
+               </ul>
+                 <div style="justify-content: center; display: flex; "> <img width="65%" src="./images/Image_30.png" alt=""></div>
+            </p>
+          
+
+            <p>
+                <b style="color: blueviolet;">Step 7: Show Search Results or “Not Found” Message</b>
+                <br>Inside the search block:
+              <ul>
+                <li>If <b>len(search_results) > 0</b>, display the table using <b>st.dataframe(search_results)</b></li>
+<li>Otherwise, show "No students found." using <b>st.write()</b></li>
+              </ul>
+<div style="justify-content: center; display: flex; "> <img width="65%" src="./images/Image_31.png" alt=""></div>
+            </p>
+            
+            
+            <p>
+                <b style="color: blueviolet;">Step 8: Display the Filtered Student Data</b><br>
+                Now, let’s update our existing display code to show the filtered data instead of all data.
+                <ul>
+                  <li>Find the subheading line:
+<br><b>st.subheader("📋 Complete Student Data")</b></li>
+<li>Replace it with:
+<br><b>st.subheader("📋 Filtered Student Data")</b></li>
+<li>Now find the DataFrame display line:
+<br><b>st.dataframe(df)</b></li>
+<li>Replace it with:
+<br><b>st.dataframe(filtered_df)</b></li>
+
+                </ul>
+                <div style="justify-content: center; display: flex; "> <img width="65%" src="./images/Image_32.png" alt=""></div>
+            </p>
+
+            <p>
+                <b style="color: blueviolet;">Step 9: Show Decision Summary Only for “All Students”</b>
+               <ul>
+                <li>Go to the Decision Summary section in your code.</li>
+<li>Add an if condition above it to check whether the selected filter option is "All Students".</li>
+<li>Place the entire Decision Summary code inside this block.</li>
+
+               </ul>
+                <div style="justify-content: center; display: flex; "> <img width="50%" src="./images/Image_33.png" alt=""></div>
+            </p>
+
+             <p>
+                <b style="color: blueviolet;">Step 10: Add Bar Charts (Only for “All Students”)</b>
+                <br>Inside the same <b>if filter_option == "All Students":</b> block:
+               <ul>
+                <li>
+                    Display bar chart for decision counts using:
+ <br><b>st.bar_chart(decision_counts)</b>
+<br>Display bar chart for help counts using:
+ <br><b>st.bar_chart(help_counts)</b>
+                </li>
+               </ul>
+                <div style="justify-content: center; display: flex; "> <img width="50%" src="./images/Image_34.png" alt=""></div>
+            </p>
+
+          
+            
+            <br><br>
+
+        </section>
+    </main>
+
+
+
+
+    <br>
+
+    <button class="challenge-btn" onclick="window.location.href='challenges.html'">Challenges</button>
+    <br> <br>
+    <script>
+        //  const toggleBtn = document.getElementById('toggleBtn');
+        //     const outputImage = document.getElementById('outputImage');
+
+        //     toggleBtn.addEventListener('click', () => {
+        //         const isVisible = outputImage.style.display === 'block';
+        //         outputImage.style.display = isVisible ? 'none' : 'block';
+        //         toggleBtn.textContent = isVisible ? 'Show Output' : 'Hide Output';
+        //     });
+
+
+        const toggleBtn = document.getElementById('toggleBtn');
+        const images = document.querySelectorAll('.output-image');
+
+        toggleBtn.addEventListener('click', () => {
+            const isVisible = images[0].style.display === 'block';
+
+            images.forEach(img => {
+                img.style.display = isVisible ? 'none' : 'block';
+            });
+
+            toggleBtn.textContent = isVisible ? 'Show Output' : 'Hide Output';
+        });
+
+
+        document.getElementById('show-answer-btn1').addEventListener('click', function () {
+            var img1 = document.getElementById('answer-img1');
+
+            if (img1.style.display === 'none' || img1.style.display === '') {
+                img1.style.display = 'block';
+                // img3.style.display = 'block'; // Show answer-img3 as well
+                this.textContent = 'Hide Answer';
+            } else {
+                img1.style.display = 'none';
+                // img3.style.display = 'none'; // Hide answer-img3 as well
+                this.textContent = 'Show Answer';
+            }
+        });
+        // document.addEventListener('DOMContentLoaded', function () {
+        //     for (let i = 1; i <= 1; i++) {
+        //         const showAnswerBtn = document.getElementById('show-answer-btn' + i);
+        //         const img = document.getElementById('answer-img' + i);
+
+        //         // Create the container div
+        //         const container = document.createElement('div');
+        //         container.classList.add('image-container');
+        //         img.parentNode.insertBefore(container, img);
+        //         container.appendChild(img);
+
+        //         // Create the full-screen icon
+        //         const icon = document.createElement('span');
+        //         icon.classList.add('fullscreen-icon');
+        //         icon.innerHTML = '⛶';
+        //         icon.style.color = 'white'; 
+        //         icon.style.display = 'none'; // Initially hide the icon
+        //         container.appendChild(icon);
+
+        //         // Event listener to show/hide image and icon
+        //         showAnswerBtn.addEventListener('click', function() {
+        //             if (img.style.display === 'none' || img.style.display === '') {
+        //                 img.style.display = 'block';
+        //                 icon.style.display = 'block'; // Show the icon when the image is displayed
+        //                 this.textContent = 'Hide Code';
+        //             } else {
+        //                 img.style.display = 'none';
+        //                 icon.style.display = 'none'; // Hide the icon when the image is hidden
+        //                 this.textContent = 'Show Code';
+        //             }
+        //         });
+
+        //         // Add full-screen functionality
+        //         icon.addEventListener('click', function () {
+        //             openFullscreen(img.src);
+        //         });
+
+        //         img.style.display = 'none'; // Initially hide the image
+        //     }
+        // });
+
+
+        // function openFullscreen(imageSrc) {
+        //     let fullScreenWindow = window.open("");
+        //     fullScreenWindow.document.write(`<img src="${imageSrc}" style="width: 100%; height: auro;">`);
+        //     fullScreenWindow.document.body.style.margin = "0";
+        //     fullScreenWindow.document.body.style.overflow = "hidden";
+        // }
+        function openFullscreen(imageSrc) {
+            let fullScreenWindow = window.open("");
+            fullScreenWindow.document.write(`
+        <img src="${imageSrc}" style="display: block; max-width: 100%; max-height: 100vh; margin: auto;">
+    `);
+            fullScreenWindow.document.body.style.margin = "0";
+        }
+
+
+
+    </script>
+
+
+</body>
+
+</html>
